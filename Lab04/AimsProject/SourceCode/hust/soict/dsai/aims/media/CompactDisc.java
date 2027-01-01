@@ -5,26 +5,23 @@ import java.util.ArrayList;
 public class CompactDisc extends Disc implements Playable {
     private String artist;
     private ArrayList<Track> tracks; 
-    
-
-    private static int nbCompactDiscs = 0; 
 
 
     public CompactDisc(String title) {
-        super(++nbCompactDiscs, title, null, null, 0, 0.0f);
+        super(title, null, null, 0, 0.0f);
         this.tracks = new ArrayList<Track>(); 
     }
 
 
     public CompactDisc(String title, String category, String artist, float cost) {
-        super(++nbCompactDiscs, title, category, null, 0, cost);
+        super(title, category, null, 0, cost);
         this.artist = artist;
         this.tracks = new ArrayList<Track>();
     }
 
 
     public CompactDisc(String title, String category, String director, String artist, float cost) {
-        super(++nbCompactDiscs, title, category, director, 0, cost);
+        super(title, category, director, 0, cost);
         this.artist = artist;
         this.tracks = new ArrayList<Track>();
     }
@@ -32,6 +29,10 @@ public class CompactDisc extends Disc implements Playable {
 
     public String getArtist() {
         return artist;
+    }
+
+    public ArrayList<Track> getTracks() {
+        return tracks;
     }
 
     public void addTrack(Track track) {

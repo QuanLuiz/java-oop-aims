@@ -5,13 +5,8 @@ public abstract class Disc extends Media {
     private String director;
 
 
-    public Disc() {
-        super();
-    }
-
-
-    public Disc(int id, String title, String category, String director, int length, float cost) {
-        super(id, title, category, cost); // Đẩy 4 thuộc tính định danh lên lớp cha Media
+    public Disc(String title, String category, String director, int length, float cost) {
+        super(title, category, cost); // Đẩy các thuộc tính chung lên lớp cha Media
         this.director = director;
         this.length = length;
     }

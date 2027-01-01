@@ -15,6 +15,23 @@ public class Store {
         }
     }
 
+    // Tìm đúng tiêu đề, không phân biệt hoa thường; trả về null nếu không có
+    public Media findByTitle(String title) {
+        for (Media media : itemsInStore) {
+            if (media.getTitle().equalsIgnoreCase(title)) {
+                return media;
+            }
+        }
+        return null;
+    }
+
+    public void print() {
+        System.out.println("\n--- ITEMS IN STORE ---");
+        for (Media media : itemsInStore) {
+            System.out.println(media.getId() + ". " + media.toString());
+        }
+    }
+
     public void removeMedia(Media media) {
         if (itemsInStore.contains(media)) {
             itemsInStore.remove(media);

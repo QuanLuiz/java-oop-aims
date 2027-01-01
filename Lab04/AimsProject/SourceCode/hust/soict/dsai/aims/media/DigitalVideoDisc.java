@@ -2,22 +2,20 @@ package hust.soict.dsai.aims.media;
 
 public class DigitalVideoDisc extends Disc implements Playable {
 
-    private static int nbDigitalVideoDiscs = 0; 
-
     public DigitalVideoDisc(String title) {
-        super(++nbDigitalVideoDiscs, title, null, null, 0, 0.0f);
+        super(title, null, null, 0, 0.0f);
     }
     
     public DigitalVideoDisc(String category, String title, float cost) {
-        super(++nbDigitalVideoDiscs, title, category, null, 0, cost);
+        super(title, category, null, 0, cost);
     }
     
     public DigitalVideoDisc(String director, String category, String title, float cost) {
-        super(++nbDigitalVideoDiscs, title, category, director, 0, cost);
+        super(title, category, director, 0, cost);
     }
 
     public DigitalVideoDisc(String title, String category, String director, int length, float cost) {
-        super(++nbDigitalVideoDiscs, title, category, director, length, cost);
+        super(title, category, director, length, cost);
     }
 
     public boolean isMatch(String title) {
