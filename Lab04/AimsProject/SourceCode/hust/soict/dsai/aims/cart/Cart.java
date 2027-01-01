@@ -1,6 +1,8 @@
 package hust.soict.dsai.aims.cart;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Locale;
 import hust.soict.dsai.aims.media.Media;
 
 public class Cart {
@@ -59,13 +61,38 @@ public class Cart {
             System.out.println("No match found for title: " + title);
         }
     }
+
+    public boolean isEmpty() {
+        return itemsOrdered.isEmpty();
+    }
+
+    // Tìm đúng tiêu đề, không phân biệt hoa thường; trả về null nếu không có
+    public Media findByTitle(String title) {
+        for (Media media : itemsOrdered) {
+            if (media.getTitle().equalsIgnoreCase(title)) {
+                return media;
+            }
+        }
+        return null;
+    }
+
+    public void sortByTitle() {
+        Collections.sort(itemsOrdered, Media.COMPARE_BY_TITLE_COST);
+        System.out.println("Giỏ hàng đã được sắp xếp theo Title - Cost.");
+    }
+
+    public void sortByCost() {
+        Collections.sort(itemsOrdered, Media.COMPARE_BY_COST_TITLE);
+        System.out.println("Giỏ hàng đã được sắp xếp theo Cost - Title.");
+    }
+
     public void print() {
         System.out.println("***********************CART***********************");
         System.out.println("Ordered Items:");
         for (int i = 0; i < itemsOrdered.size(); i++) {
             System.out.println((i + 1) + ". " + itemsOrdered.get(i).toString());
         }
-        System.out.println("Total cost: " + totalCost() + " $");
+        System.out.println(String.format(Locale.US, "Total cost: %.2f $", totalCost()));
         System.out.println("***************************************************");
     }
 }

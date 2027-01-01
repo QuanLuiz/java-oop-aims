@@ -15,8 +15,8 @@ public class CartTest {
                 "Science Fiction", "George Lucas", 87, 24.95f);
         cart.addMedia(dvd2);
         
-        DigitalVideoDisc dvd3 = new DigitalVideoDisc("Aladin",
-                "Animation", 18.99f);
+        DigitalVideoDisc dvd3 = new DigitalVideoDisc("Animation",
+                "Aladin", 18.99f);
         cart.addMedia(dvd3);
         
         System.out.println("\n--- Testing Print Method ---");
@@ -34,15 +34,11 @@ public class CartTest {
         
         System.out.println("Search by Title 'Titanic':");
         cart.searchByTitle("Titanic");
-    }
-    public void sortByTitle() {
-        Collections.sort(this.itemsOrdered, Media.COMPARE_BY_TITLE_COST);
-        System.out.println("Giỏ hàng đã được sắp xếp theo Title - Cost.");
-    }
 
-    public void sortByCost() {
-        Collections.sort(this.itemsOrdered, Media.COMPARE_BY_COST_TITLE);
-        System.out.println("Giỏ hàng đã được sắp xếp theo Cost - Title.");
+        System.out.println("\n--- Testing Sort Methods ---");
+        cart.sortByTitle();
+        cart.print();
+        cart.sortByCost();
+        cart.print();
     }
-
 }

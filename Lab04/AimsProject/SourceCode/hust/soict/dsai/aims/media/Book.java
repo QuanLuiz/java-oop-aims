@@ -5,19 +5,16 @@ import java.util.List;
 
 public class Book extends Media {
     private List<String> authors; 
-    
-
-    private static int nbBooks = 0;
 
 
     public Book(String title) {
-        super(++nbBooks, title, null, 0.0f);
+        super(title, null, 0.0f);
         this.authors = new ArrayList<String>(); 
     }
 
 
     public Book(String title, String category, float cost) {
-        super(++nbBooks, title, category, cost);
+        super(title, category, cost);
         this.authors = new ArrayList<String>();
     }
 
